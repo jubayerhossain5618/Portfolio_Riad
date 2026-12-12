@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+    background-color: #f6f2ff;
+    color: #1a0b2e;
+  }
+
+  html.dark {
+    background-color: #11071f;
+    color: #ffffff;
+  }
+
+  body {
+    font-family: 'Poppins', 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #ede6ff;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    background: #11071f;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7127ba, #9857d3);
+    border-radius: 999px;
+  }
+}
+
+/* Signature Purple Radial Aura from Reference Mockup */
+.purple-aura {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(118, 60, 172, 0.48) 0%,
+    rgba(50, 15, 133, 0) 100%
+  );
+}
+
+html.dark .purple-aura {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    #763cac 0%,
+    rgba(50, 15, 133, 0) 100%
+  );
+}
+
+/* 2x2 Glossy Experience Card Gradient (Exact Mockup Styling) */
+.exp-gradient-card {
+  background: linear-gradient(112deg, #ffffff 0%, #f5eeff 52%, #ece0ff 100%);
+  border-top: 4px solid #7127ba;
+  box-shadow: 0 14px 36px -14px rgba(113, 39, 186, 0.2);
+}
+
+html.dark .exp-gradient-card {
+  background: linear-gradient(
+    110.49deg,
+    #130428 19.95%,
+    #251043 67.64%,
+    #38126d 107.08%,
+    #261045 156.61%,
+    #190634 183.21%
+  );
+  border-top: 4px solid #4f228d;
+  box-shadow: 4px 7px 26px rgba(0, 0, 0, 0.25);
+}
+
+/* Frosted Glass Overlay Card for Featured Projects (Exact Mockup Styling) */
+.project-glass-card {
+  background: linear-gradient(
+    94deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(239, 230, 255, 0.76) 100%
+  );
+  border: 1px solid rgba(113, 39, 186, 0.2);
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+  box-shadow: 0 18px 40px -14px rgba(113, 39, 186, 0.2);
+}
+
+html.dark .project-glass-card {
+  background: linear-gradient(
+    94deg,
+    rgba(105, 59, 147, 0.34) 0%,
+    rgba(110, 191, 244, 0.08) 77%,
+    rgba(70, 144, 213, 0.05) 100%
+  );
+  border: 1px solid rgba(152, 87, 211, 0.25);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+}
+
+/* Blinking Caret for Hero Headline */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caretBlink 1.1s infinite;
+}
+
+/* Subtle Dot-Matrix Texture for Animated Split Experience Panel */
+.dot-matrix-teal {
+  background-image: radial-gradient(rgba(45, 212, 191, 0.22) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+html.dark .dot-matrix-teal {
+  background-image: radial-gradient(rgba(94, 234, 212, 0.16) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Image 2 Style Glowing Pill with Orbiting Comet Border Beam & Sparkle Flare */
+@keyframes borderBeamSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.22) rotate(22deg);
+    opacity: 1;
+  }
+}
+
+.brand-beam-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 24px -4px rgba(217, 27, 118, 0.55), 0 0 14px -4px rgba(152, 87, 211, 0.5);
+}
+
+.brand-beam-pill::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 245deg,
+    rgba(168, 85, 247, 0.45) 285deg,
+    rgba(236, 72, 153, 0.9) 325deg,
+    #ffffff 352deg,
+    rgba(244, 114, 182, 0.85) 360deg
+  );
+  animation: borderBeamSpin 3.2s linear infinite;
+}
+
+.brand-beam-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 7px 20px;
+  background: linear-gradient(
+    96deg,
+    #2a0e3f 0%,
+    #6d1e6f 48%,
+    #cc1e6b 100%
+  );
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.brand-star-flare {
+  animation: starTwinkle 2.1s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px #f472b6);
+}
+
+/* Orbiting Comet Ring for Circular Hero Portrait */
+.hero-portrait-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 3.5px;
+  overflow: hidden;
+  box-shadow: 0 0 55px -10px rgba(152, 87, 211, 0.75);
+}
+
+.hero-portrait-ring::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: conic-gradient(
+    from 0deg,
+    #38126d 0deg,
+    #7127ba 110deg,
+    #c084fc 210deg,
+    #f472b6 300deg,
+    #ffffff 348deg,
+    #7127ba 360deg
+  );
+  animation: borderBeamSpin 5.5s linear infinite;
+}
+
+/* True 3D Revolving Orbital Rings for Skills Section */
+@keyframes orbitSpinCW {
+  from {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinCCW {
+  from {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(72deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orbitCounterCW {
+  from {
+    transform: rotateZ(0deg) rotateX(-72deg);
+  }
+  to {
+    transform: rotateZ(-360deg) rotateX(-72deg);
+  }
+}
+
+@keyframes orbitCounterCCW {
+  from {
+    transform: rotateZ(-360deg) rotateX(-72deg);
+  }
+  to {
+    transform: rotateZ(0deg) rotateX(-72deg);
+  }
+}
+
+@keyframes beamDashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.orbit-ring-3d {
+  position: absolute;
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+  border: 1.3px solid rgba(152, 87, 211, 0.45);
+  box-shadow: inset 0 0 18px rgba(152, 87, 211, 0.14);
+}
+
+.orbit-cw-slow {
+  animation: orbitSpinCW 22s linear infinite;
+}
+
+.orbit-ccw-med {
+  animation: orbitSpinCCW 16s linear infinite;
+}
+
+.orbit-cw-fast {
+  animation: orbitSpinCW 12s linear infinite;
+}
+
+.orbit-node-cw-slow {
+  animation: orbitCounterCW 22s linear infinite;
+}
+
+.orbit-node-ccw-med {
+  animation: orbitCounterCCW 16s linear infinite;
+}
+
+.orbit-node-cw-fast {
+  animation: orbitCounterCW 12s linear infinite;
+}
+
+.beam-flow-line {
+  stroke-dasharray: 6 12;
+  animation: beamDashFlow 1.8s linear infinite;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
