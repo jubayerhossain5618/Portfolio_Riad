@@ -101,6 +101,4 @@ Connected directly to **Vercel** via GitHub:
 ## Contact
 
 - **Email**: riadrahmanrm@gmail.com
-- **Phone**: +880 1979-212118
-- **WhatsApp**: +880 1518-646777
-- **Location**: Dhaka & Gopalganj, Bangladesh
+
